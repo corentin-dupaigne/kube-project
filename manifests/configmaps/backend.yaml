@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  APP_NAME: _
+  APP_VERSION: _
+  DB_HOST: _
+  DB_NAME: _
+  DB_PORT: _
+kind: ConfigMap
+metadata:
+  name: backend
+  namespace: todolist
