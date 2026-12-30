@@ -18,3 +18,12 @@ spec:
       containers:
       - image: exam-kubernetes-backend:latest
         name: exam-kubernetes-backend
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+

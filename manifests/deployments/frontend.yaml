@@ -19,5 +19,12 @@ spec:
       containers:
       - image: exam-kubernetes-frontend:latest
         name: exam-kubernetes-frontend
-        resources: {}
-status: {}
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+
