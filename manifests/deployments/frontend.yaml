@@ -15,6 +15,7 @@ spec:
       labels:
         app: frontend
     spec:
+      serviceAccountName: todolist
       containers:
       - image: exam-kubernetes-frontend:latest
         name: exam-kubernetes-frontend
