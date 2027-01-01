@@ -20,6 +20,7 @@ spec:
         namespace: todolist
     spec:
       serviceAccountName: todolist
+      automountServiceAccountToken: true
       containers:
       - image: exam-kubernetes-backend:1.0
         name: exam-kubernetes-backend
