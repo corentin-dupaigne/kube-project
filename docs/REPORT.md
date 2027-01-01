@@ -1,13 +1,6 @@
 ## Architecture finale
 
-```
-Navigateur ──HTTPS──> Ingress Nginx ─┬─ /    ──> frontend (Nginx)
-                                     └─ /api ──> backend (FastAPI) ──> postgres ──> PVC
-
-Prometheus ──/metrics──> backend             Grafana ──> Prometheus
-Fluent Bit ──logs des pods──> OpenSearch <── OpenSearch Dashboards
-Vault ──utilisateurs temporaires──> postgres
-```
+![Architecture finale du projet](images/architecture.png)
 
 | Namespace | Contenu |
 |---|---|
