@@ -17,7 +17,7 @@ spec:
     spec:
       serviceAccountName: todolist
       containers:
-      - image: exam-kubernetes-backend:latest
+      - image: exam-kubernetes-backend:1.0
         name: exam-kubernetes-backend
         livenessProbe:
           httpGet:
@@ -36,5 +36,7 @@ spec:
             cpu: "500m"
         envFrom:
         - configMapRef:
+            name: backend
+        - secretRef:
             name: backend
 

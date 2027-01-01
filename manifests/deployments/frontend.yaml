@@ -17,16 +17,16 @@ spec:
     spec:
       serviceAccountName: todolist
       containers:
-      - image: exam-kubernetes-frontend:latest
+      - image: exam-kubernetes-frontend:1.0
         name: exam-kubernetes-frontend
         livenessProbe:
           httpGet:
             path: /health
-            port: 8000
+            port: 80
         readinessProbe:
           httpGet:
             path: /ready
-            port: 8000
+            port: 80
         resources:
           requests:
             memory: "64Mi"
