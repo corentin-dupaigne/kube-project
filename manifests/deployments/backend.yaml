@@ -10,10 +10,14 @@ spec:
   selector:
     matchLabels:
       app: backend
+      pod_name: backend
+      namespace: todolist
   template:
     metadata:
       labels:
         app: backend
+        pod_name: backend
+        namespace: todolist
     spec:
       serviceAccountName: todolist
       containers:
