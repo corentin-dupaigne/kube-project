@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: backend
+  name: backend
+  namespace: todolist
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+      pod_name: backend
+      namespace: todolist
+  template:
+    metadata:
+      labels:
+        app: backend
+        pod_name: backend
+        namespace: todolist
+    spec:
+      serviceAccountName: todolist
+      automountServiceAccountToken: true
+      containers:
+      - image: exam-kubernetes-backend:1.0
+        name: exam-kubernetes-backend
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        envFrom:
+        - configMapRef:
+            name: backend
+        - secretRef:
+            name: backend
+
